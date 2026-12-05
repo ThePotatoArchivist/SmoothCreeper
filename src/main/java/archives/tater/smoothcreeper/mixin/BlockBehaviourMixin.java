@@ -24,7 +24,7 @@ public class BlockBehaviourMixin {
             at = @At("MIXINEXTRAS:EXPRESSION"),
             index = 1
     )
-    private Object changeTool(Object object, @Local(argsOnly = true) ServerLevel level, @Local(argsOnly = true) Explosion explosion) {
+    private Object changeTool(Object object, @Local(argsOnly = true, name = "level") ServerLevel level, @Local(argsOnly = true, name = "explosion") Explosion explosion) {
         return explosion.getDirectSourceEntity() instanceof Creeper creeper ? SmoothCreeper.getTool(level, creeper) : object;
     }
 }

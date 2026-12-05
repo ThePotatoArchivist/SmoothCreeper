@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.providers.EnchantmentProvider;
-import net.minecraft.world.item.enchantment.providers.VanillaEnchantmentProviders;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,9 +30,9 @@ public class SmoothCreeper implements ModInitializer {
     public static final ResourceKey<EnchantmentProvider> CREEPER_LOOT_DROP = ResourceKey.create(Registries.ENCHANTMENT_PROVIDER, id("creeper_loot_drop"));
 
     public static ItemStack getTool(ServerLevel level, Entity creeper) {
-        var stack = Items.DIAMOND_PICKAXE.getDefaultInstance();
+        var stack = Items.SHEARS.getDefaultInstance();
 
-        EnchantmentHelper.enchantItemFromProvider(stack, level.registryAccess(), VanillaEnchantmentProviders.ENDERMAN_LOOT_DROP, level.getCurrentDifficultyAt(creeper.blockPosition()), creeper.getRandom());
+        EnchantmentHelper.enchantItemFromProvider(stack, level.registryAccess(), CREEPER_LOOT_DROP, level.getCurrentDifficultyAt(creeper.blockPosition()), creeper.getRandom());
 
         return stack;
     }
